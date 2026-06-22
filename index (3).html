@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pest Control in Your City</title>
+  <meta name="description" content="Fast pest control services. Tap to call now." />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      background: #1a252f;
+      color: #fff;
+    }
+
+    body {
+      position: relative;
+    }
+
+    .page {
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(180deg, #1a252f 0%, #101820 100%);
+      padding: 20px 16px 72px;
+    }
+
+    .close-btn {
+      position: fixed;
+      top: 8px;
+      right: 8px;
+      width: 18px;
+      height: 18px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.85);
+      color: #1a252f;
+      font-size: 12px;
+      line-height: 18px;
+      font-weight: 700;
+      z-index: 1001;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 44px 10px 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #dc3545;
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin-bottom: 14px;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.06); opacity: 0.92; }
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 6vw, 3rem);
+      line-height: 1.08;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    h1 span {
+      color: #dc3545;
+    }
+
+    .subtext {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.9);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .call-card {
+      margin-top: 24px;
+      background: #ffffff;
+      color: #1a252f;
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    }
+
+    .call-card p {
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+      color: #334155;
+    }
+
+    .phone-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #dc3545;
+      color: #fff;
+      text-decoration: none;
+      padding: 16px 22px;
+      border-radius: 12px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto;
+    }
+
+    .phone-link:active {
+      transform: scale(0.99);
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .service-item {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 14px 14px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+    }
+
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      background: #dc3545;
+      color: #fff;
+      text-align: center;
+      padding: 16px 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      z-index: 1000;
+      text-decoration: none;
+    }
+
+    .sticky-bar span {
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <button class="close-btn" aria-label="Close">✕</button>
+
+  <a href="tel:+18332464385" class="sticky-bar" id="stickyCallLink">
+    🛑 TAP TO CONNECT NOW
+  </a>
+
+  <div class="page">
+    <div class="hero">
+      <div class="badge">24/7 FAST RESPONSE</div>
+      <h1 id="headline">Emergency <span>Pest Control</span> in Your City</h1>
+      <div class="subtext" id="subheadline">
+        Fast, local pest removal with a direct phone call.
+      </div>
+
+      <div class="call-card">
+        <p>Tap the number below to open the dialer on your phone.</p>
+        <a href="tel:+18332464385" class="phone-link" id="callNumberLink">📞 +1 (833) 246-4385</a>
+      </div>
+    </div>
+
+    <div class="services">
+      <div class="service-item">✓ Ants, roaches, and spiders</div>
+      <div class="service-item">✓ Rodents and mice removal</div>
+      <div class="service-item">✓ Bed bugs and termite treatment</div>
+      <div class="service-item">✓ Safe, fast, and professional service</div>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const service = params.get('service') || 'Pest Control';
+    const city = params.get('city') || 'Your City';
+    const phone = params.get('phone') || '+18332464385';
+
+    document.getElementById('headline').innerHTML = `Emergency <span>${service}</span> in ${city}`;
+    document.getElementById('subheadline').textContent = `Fast, local ${service.toLowerCase()} with a direct phone call.`;
+    document.getElementById('callNumberLink').href = `tel:${phone}`;
+    document.getElementById('stickyCallLink').href = `tel:${phone}`;
+    document.getElementById('callNumberLink').textContent = `📞 ${formatPhone(phone)}`;
+
+    function formatPhone(num) {
+      return num.replace(/^(\+1)(\d{3})(\d{3})(\d{4})$/, '$1 ($2) $3-$4');
+    }
+
+    document.title = `Emergency ${service} in ${city}`;
+  </script>
+</body>
+</html>
